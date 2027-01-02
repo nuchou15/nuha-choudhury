@@ -1,32 +1,45 @@
 :root{
-  --bg:#0e1012;--panel:#16191c;--panel2:#1c2024;--line:#2a2f34;--text:#e9e6df;--muted:#98a0a6;
-  --amber:#ffb23e;--ac:#59c8ff;--brass:#b8923c;--good:#5fd48a;--bad:#ff6b4a;
-  --sans:'Manrope',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--thin:'Jost',system-ui,sans-serif;
+  --ink:#1a0f33;--night:#2a1a52;--night2:#3b2770;--text:#fff3d9;--soft:#d9c8ee;
+  --paper:#f7dfae;--paper2:#eec687;--sepia:#5a2e3c;
+  --amber:#ffc23d;--red:#e9452f;--pink:#ff6fa8;--teal:#17a598;--ac:#63e8ff;--good:#7df0a0;--bad:#ff8f7a;
+  --display:'Grenze Gotisch','Palatino Linotype',serif;--sans:'Alegreya Sans','Trebuchet MS',sans-serif;
+  /* wobbly, hand-drawn corners */
+  --hand:255px 14px 225px 16px/16px 225px 14px 255px;
+  /* dry-brush streaks laid over painted surfaces */
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005 .11' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='600' height='400' filter='url(%23b)'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#23262a,var(--bg) 70%) fixed;color:var(--text);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+html{background:#5b3fae}
+body{position:relative;margin:0;color:var(--text);font:500 19px/1.55 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
-@media(min-width:900px){.wrap{padding-right:160px}.page.home .wrap{padding-right:clamp(16px,4vw,36px)}}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+@media(min-width:900px){.wrap{padding-right:160px}}
+@media(min-width:1300px){.wide{max-width:min(1640px,92vw)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.page{position:relative;z-index:2}
-.pad{padding:52px 0 90px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px 30px}
-.mono{font-family:var(--mono)}
-.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px var(--mono);color:#1a1205;text-decoration:none;cursor:pointer;border:0;border-radius:8px;padding:12px 22px;min-height:44px;
-  background:linear-gradient(180deg,#ffc666,var(--amber));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 3px 0 #9a6410,0 8px 16px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
-.btn:hover{filter:brightness(1.07)}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9a6410}
-.btn.ghost{background:var(--panel2);color:var(--text);box-shadow:0 0 0 1px var(--line),0 3px 0 #000}
-.btn.big{font-size:17px;padding:15px 30px}
-/* text that lights up when the power is on */
-.glow{color:#6b6257;transition:color .8s,text-shadow .8s}
-body.on .glow{color:#ffe3b0;text-shadow:0 0 10px rgba(255,160,50,.7),0 0 30px rgba(255,140,30,.35)}
-/* room lights */
-.dark{position:fixed;inset:0;z-index:40;pointer-events:none;background:rgba(4,3,2,.5);transition:opacity .6s}
-body.on .dark{opacity:0;transition:none}
-footer{text-align:center;padding:24px 24px 90px;font:13px var(--mono);color:#6d737a}
+.page{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+main.wrap{width:100%}
+.pad{padding-top:20px;padding-bottom:90px}
+
+/* big painted lettering: cream face, ink edge, coloured depth */
+.title{font-family:var(--display);font-weight:800;color:#fff6df;letter-spacing:.005em;-webkit-text-stroke:.09em var(--ink);paint-order:stroke fill;
+  text-shadow:0 .035em 0 var(--red),0 .07em 0 var(--red),0 .1em 0 #a3264f,0 .13em 0 #a3264f,.02em .17em 0 var(--ink),.03em .2em 0 var(--ink);transition:color .8s}
+body.on .title{color:#ffe27a}
+
+/* painted panel: the colour lives on ::before so the rough edge never touches the text */
+.panel{position:relative;padding:30px 34px;isolation:isolate}
+.panel::before,.poster::before{content:'';position:absolute;inset:0;z-index:-1;border:4px solid var(--ink);border-radius:8px;filter:url(#rough);
+  background:var(--brush),linear-gradient(165deg,#4a318c,var(--night) 70%);background-blend-mode:soft-light;box-shadow:8px 9px 0 var(--ink)}
+.poster::before{background:var(--brush),linear-gradient(170deg,var(--paper),var(--paper2));background-blend-mode:soft-light}
+
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 18px/1.2 var(--sans);color:var(--ink);text-decoration:none;cursor:pointer;padding:12px 24px;min-height:48px;
+  border:3px solid var(--ink);border-radius:var(--hand);background:linear-gradient(174deg,#ffe08a 0 42%,var(--amber) 44% 76%,#f2932b 78%);box-shadow:4px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-2px) rotate(-.6deg);box-shadow:6px 8px 0 var(--ink)}
+.btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{color:#fff;background:linear-gradient(174deg,#2bb3a6 0 42%,#12857f 44% 76%,#0c6a6f 78%)}
+.btn.ghost{text-shadow:0 1px 2px #07393d}
+
+footer{margin-top:auto;text-align:center;padding:24px 24px 34px;font-size:16px}
+footer span{background:var(--ink);padding:5px 16px;border-radius:var(--hand)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

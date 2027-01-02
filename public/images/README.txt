@@ -1,6 +1,5 @@
 Put these files in this folder (names must match exactly):
 
-  hero.jpg                 (optional) dim background photo for the headers and home scene
   buck_pcb.png
   moth.png
   moth_body.png

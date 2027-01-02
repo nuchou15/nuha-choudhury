@@ -1,50 +1,52 @@
 <script>
   import { sys } from './power.svelte.js';
   import { gearPath } from './gear.js';
-  let h = $state(230), y = $state(0), dragging = $state(false);
-  let slot, moved = false, top = 0;
-  const travel = $derived(h - 46);
-  const gear = gearPath(24, 10, 5);
+  let { home = false } = $props();
+  let h = $state(190), y = $state(0), dragging = $state(false);
+  let slot, moved = false, top = 0, from = 0;
+  const travel = $derived(h - 50);
+  const gear = gearPath(24, 10, 6);
 
   // Snap the knob to its resting place whenever power changes or a drag ends
   $effect(() => { if (!dragging) y = sys.power ? travel : 0; });
 
-  function down(e) { dragging = true; moved = false; top = slot.getBoundingClientRect().top; e.currentTarget.setPointerCapture(e.pointerId); }
-  function move(e) { if (!dragging) return; moved = true; y = Math.max(0, Math.min(travel, e.clientY - top - 23)); }
+  // Measured in on-screen pixels, so it still works when the lever is scaled down on phones
+  function down(e) { dragging = true; moved = false; from = e.clientY; const r = slot.getBoundingClientRect(); top = r.top; e.currentTarget.setPointerCapture(e.pointerId); }
+  function move(e) {
+    if (!dragging || (!moved && Math.abs(e.clientY - from) < 5)) return;
+    moved = true; const k = slot.getBoundingClientRect().height / h; y = Math.max(0, Math.min(travel, (e.clientY - top) / k - 25));
+  }
   function up() { if (!dragging) return; dragging = false; if (moved) sys.power = y > travel * .5; }
   function click() { if (moved) { moved = false; return; } sys.power = !sys.power; }
 </script>
 
-<aside class="lever" aria-label="Main power lever">
-  <span class="lab">POWER</span>
+<aside class={['lever', home && 'home']} aria-label="Main power lever">
+  <svg class="bolt" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 4L57 52H3z" fill="#ffc23d" stroke="#1a0f33" stroke-width="5" stroke-linejoin="round" /><path d="M33 18L22 36h7l-3 12 13-17h-7z" fill="#1a0f33" /></svg>
+  <span class="lab">Power</span>
   <div class="slotw" bind:clientHeight={h} bind:this={slot}>
     <i class="slot"></i>
-    <svg class="pinion" viewBox="-30 -30 60 60" aria-hidden="true" style="transform:rotate({(y / travel) * 300}deg);{dragging ? 'transition:none' : ''}">
-      <path d={gear} /><circle r="9" />
-    </svg>
-    <button class="knob" class:drag={dragging} style="transform:translateY({y}px)" aria-pressed={sys.power}
+    <svg class="pinion" viewBox="-30 -30 60 60" aria-hidden="true" style="transform:rotate({(y / travel) * 300}deg);{dragging ? 'transition:none' : ''}"><path d={gear} /><circle r="8" /></svg>
+    <button class={['knob', dragging && 'drag']} style="transform:translateY({y}px)" aria-pressed={sys.power}
       aria-label="Main power lever. Press, or drag down, to switch the power on."
-      onpointerdown={down} onpointermove={move} onpointerup={up} onclick={click}></button>
+      onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up} onclick={click}></button>
   </div>
-  <i class="lamp"></i>
-  {#if !sys.power}<span class="tip">pull down</span>{/if}
+  <span class="tip">{sys.power ? 'on' : 'pull down'}</span>
 </aside>
 
 <style>
-  .lever{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:45;width:118px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;
-    background:linear-gradient(160deg,#2a2e32,#15181b);border:1px solid #3a4046;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
-  .lab{font:500 12px var(--mono);letter-spacing:.18em;color:var(--muted)}
-  .slotw{position:relative;width:90px;height:230px}
-  .slot{position:absolute;left:58%;top:0;bottom:0;width:16px;margin-left:-8px;border-radius:8px;background:#07080a;box-shadow:inset 0 2px 6px #000,0 1px 0 #3a4046}
-  .pinion{position:absolute;left:-10px;top:50%;width:48px;height:48px;margin-top:-24px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-  .pinion path,.pinion circle{fill:#2a2d30;stroke:var(--brass);stroke-width:2}
-  .knob{position:absolute;left:58%;top:0;width:44px;height:44px;margin-left:-22px;padding:0;border:0;border-radius:50%;cursor:grab;touch-action:none;
-    background:radial-gradient(circle at 35% 30%,#ffd48a,var(--amber) 55%,#8a5410);box-shadow:inset -3px -4px 7px rgba(0,0,0,.45),0 6px 8px rgba(0,0,0,.6);
-    transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+  .lever{position:fixed;right:18px;top:54%;transform:translateY(-50%);z-index:45;width:112px;padding:26px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;isolation:isolate}
+  .lever::before{content:'';position:absolute;inset:0;z-index:-1;border:4px solid var(--ink);border-radius:14px;filter:url(#rough);background:var(--brush),linear-gradient(160deg,#2bb3a6,#0c6a6f);background-blend-mode:soft-light;box-shadow:6px 7px 0 var(--ink)}
+  .bolt{position:absolute;top:-28px;left:50%;width:54px;margin-left:-27px}
+  .lab{font:700 24px/1 var(--display);color:#fff6df;text-shadow:2px 2px 0 var(--ink)}
+  .slotw{position:relative;width:90px;height:190px}
+  .slot{position:absolute;left:62%;top:0;bottom:0;width:18px;margin-left:-9px;border-radius:9px;background:var(--ink);box-shadow:0 0 0 3px var(--amber),0 0 0 6px var(--ink)}
+  .pinion{position:absolute;left:-10px;top:50%;width:56px;height:56px;margin-top:-28px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+  .pinion path{fill:var(--amber);stroke:var(--ink);stroke-width:3}.pinion circle{fill:var(--ink)}
+  .knob{position:absolute;left:62%;top:0;width:50px;height:50px;margin-left:-25px;padding:0;border:4px solid var(--ink);border-radius:50%;cursor:grab;touch-action:none;
+    background:radial-gradient(circle at 33% 28%,#ffd9c4 0 13%,#ff6a4d 15% 52%,#c62c3a 54%);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+  :global(body.on) .knob{background:radial-gradient(circle at 33% 28%,#fff 0 16%,#ffe06a 18% 50%,#ff8a2a 52%);box-shadow:0 0 24px 7px rgba(255,150,50,.85)}
   .knob.drag{transition:none;cursor:grabbing}
-  .lamp{width:16px;height:16px;border-radius:50%;background:#3a3d40;box-shadow:inset 0 2px 3px #000;transition:.5s}
-  :global(body.on) .lamp{background:var(--amber);box-shadow:0 0 16px 5px rgba(255,178,62,.8)}
-  .tip{font:12px var(--mono);color:var(--muted);animation:bob 1.4s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(5px)}}
-  @media(max-width:899px){.lever{top:auto;bottom:10px;right:8px;transform:scale(.72);transform-origin:bottom right}}
+  .tip{font-weight:800;font-size:16px;line-height:1.2;color:#fff6df}
+  /* phones: sits in the open sky and scrolls away, so it never covers text */
+  @media(max-width:899px){.lever{position:absolute;z-index:20;top:124px;right:10px;transform:scale(.62);transform-origin:top right}.lever.home{top:auto;bottom:86px;transform-origin:bottom right}}
 </style>

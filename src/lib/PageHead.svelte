@@ -1,19 +1,19 @@
 <script>
-  let { title, sub, children } = $props();
+  let { title, sub, wide = false } = $props();
 </script>
 
-<!-- Add public/images/hero.jpg to show a photo behind every header -->
-<header class="head" style="--img:url('images/hero.jpg')">
-  <div class="wrap">
-    {#if title}<h1 class="glow">{title}</h1>{/if}
-    {@render children?.()}
-    {#if sub}<p class="sub">{sub}</p>{/if}
+<!-- The painted scene shows through here; each page looks at a different part of it -->
+<header class="head">
+  <div class={['wrap', wide && 'wide']}>
+    <h1 class="title">{title}</h1>
+    {#if sub}<p class="sub"><span>{sub}</span></p>{/if}
   </div>
 </header>
 
 <style>
-  .head{position:relative;padding:clamp(44px,10vh,100px) 0 clamp(40px,8vh,76px);border-bottom:2px solid var(--brass);
-    background:linear-gradient(rgba(14,16,18,.72),rgba(14,16,18,.92)),var(--img) center/cover,linear-gradient(#202428,#121416)}
-  h1{font:800 clamp(40px,8vw,84px)/1.05 var(--sans);letter-spacing:-.025em}
-  .sub{margin-top:14px;color:var(--muted);font-size:20px;max-width:36em}
+  .head{min-height:clamp(300px,52vh,520px);display:flex;align-items:flex-end;padding:40px 0 30px}
+  .wrap{width:100%}
+  h1{font-size:clamp(54px,10vw,118px);line-height:.95}
+  .sub{margin-top:26px;font-size:21px;line-height:1.75;max-width:32em}
+  .sub span{background:var(--ink);padding:5px 14px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 </style>

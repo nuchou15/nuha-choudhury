@@ -17,7 +17,7 @@
 <PageHead title="Contact" sub="Open to internships and collaborations." />
 
 <main class="wrap pad">
-  <div class="panel card">
+  <div class="poster card">
     <div class="mail">{site.email}</div>
     <div class="row">
       <button class="btn" onclick={copy}>{label}</button>
@@ -26,18 +26,19 @@
     </div>
     <div class="lines">
       {#each lines as [name, href, text]}
-        <a {href} download={name === 'Resume' ? '' : undefined}>{name}<span class="mono">{text}</span></a>
+        <a {href} download={name === 'Resume' ? '' : undefined}><b>{name}</b><span>{text}</span></a>
       {/each}
     </div>
   </div>
 </main>
 
 <style>
-  .card{max-width:760px}
-  .mail{font:800 clamp(22px,4.6vw,40px) var(--sans);letter-spacing:-.02em;word-break:break-all}
-  .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .lines{margin-top:26px}
-  .lines a{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none}
-  .lines a:hover span{color:var(--amber)}
-  .lines span{font-size:14px;color:var(--muted)}
+  .card{position:relative;isolation:isolate;max-width:780px;padding:36px clamp(20px,4vw,42px);color:var(--ink)}
+  .mail{font:800 clamp(27px,5vw,52px)/1.05 var(--display);overflow-wrap:anywhere}
+  .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+  .lines{margin-top:28px}
+  .lines a{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:13px 6px;border-top:3px dashed rgba(90,46,60,.4);text-decoration:none}
+  .lines a:hover{background:rgba(233,69,47,.16)}
+  .lines b{font-weight:800}
+  .lines span{color:var(--sepia);overflow-wrap:anywhere}
 </style>
