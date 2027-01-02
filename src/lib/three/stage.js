@@ -45,7 +45,7 @@ export function createStage(host, { fov = 35, oil = 3, vignette = 1, maxPixels =
 
   let quality = 1, W = 1, H = 1;
   function resize() {
-    W = host.clientWidth || 300; H = host.clientHeight || 300;
+    const box = host.getBoundingClientRect(); W = box.width || 300; H = box.height || 300; // real on-screen size, page scale included
     const r = Math.min(devicePixelRatio || 1, maxRatio, Math.sqrt(maxPixels / (W * H))) * quality, w = Math.max(2, Math.round(W * r)), h = Math.max(2, Math.round(H * r));
     renderer.setSize(w, h, false); rtA.setSize(w, h); rtB.setSize(w, h);
     oilMat.uniforms.px.value.set(1 / w, 1 / h); endMat.uniforms.size.value.set(W, H);
@@ -57,6 +57,7 @@ export function createStage(host, { fov = 35, oil = 3, vignette = 1, maxPixels =
     quad.material = endMat; renderer.setRenderTarget(null); renderer.render(qScene, qCam);
   }
   const ro = new ResizeObserver(() => { resize(); render(); }); ro.observe(host); resize();
+  const onWin = () => { resize(); render(); }; addEventListener('resize', onWin);
 
   let vis = true, raf = 0, last = performance.now(), time = 0, slow = 0, count = 0;
   const api = { scene, camera, renderer, dom, fps: 60, get time() { return time; }, get quality() { return quality; }, dispose };
@@ -72,7 +73,7 @@ export function createStage(host, { fov = 35, oil = 3, vignette = 1, maxPixels =
   raf = requestAnimationFrame(loop);
 
   function dispose() {
-    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+    cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('resize', onWin); io.disconnect();
     scene.traverse(o => { o.geometry?.dispose(); [].concat(o.material || []).forEach(m => { m.map?.dispose(); m.dispose(); }); });
     rtA.dispose(); rtB.dispose(); oilMat.dispose(); endMat.dispose(); quad.geometry.dispose(); renderer.dispose(); dom.remove();
   }

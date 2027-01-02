@@ -12,13 +12,21 @@
   const routes = ['home', 'projects', 'game', 'contact'];
   const fromHash = () => (routes.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
   let route = $state(fromHash());
+
+  // Laptops and desktops: scale the whole page so it has the same proportions on every screen.
+  // Pages are laid out for a 1440 x 720 window. Phones keep their own layout.
+  function fitScreen() {
+    const z = innerWidth < 900 ? 1 : Math.min(2.4, Math.max(.72, Math.min(innerWidth / 1440, innerHeight / 720)));
+    document.documentElement.style.setProperty('--z', z.toFixed(4));
+  }
+  fitScreen();
   function onHash() { route = fromHash(); scrollTo({ top: 0, behavior: 'instant' }); }
 
   // Toggle the body class that every "lit" style hangs off
   $effect(() => { document.body.classList.toggle('on', sys.power); });
 </script>
 
-<svelte:window onhashchange={onHash} />
+<svelte:window onhashchange={onHash} onresize={fitScreen} />
 
 <!-- Filters that give panels a hand-cut, painted edge -->
 <svg class="sr" aria-hidden="true">

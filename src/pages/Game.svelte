@@ -109,9 +109,9 @@
 </main>
 
 <style>
-  .picker{display:flex;flex-wrap:wrap;gap:14px 26px;margin-bottom:24px}
+  .picker{display:flex;flex-wrap:wrap;gap:14px 16px;margin-bottom:20px}
   .chapter > b{display:inline-block;margin-bottom:7px;padding:1px 12px;background:var(--ink);border-radius:6px;font-weight:800;font-size:17px}
-  .levels{display:flex;gap:8px;flex-wrap:wrap}
+  .levels{display:flex;gap:7px;flex-wrap:wrap}
   .lv{min-width:58px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--night2);border:3px solid var(--ink);color:#fff3d9;padding:4px 8px;border-radius:var(--hand);cursor:pointer;font:800 21px/1.1 var(--sans);box-shadow:3px 4px 0 var(--ink)}
   .lv:hover{background:#573c9c}
   .lv.ok{background:#0f7d76}

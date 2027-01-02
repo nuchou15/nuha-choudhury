@@ -14,7 +14,8 @@
   ];
 </script>
 
-<PageHead title="Contact" sub="Open to internships and collaborations." />
+<div class="screen">
+<PageHead compact title="Contact" sub="Open to internships and collaborations." />
 
 <main class="wrap pad">
   <div class="poster card">
@@ -31,13 +32,18 @@
     </div>
   </div>
 </main>
+</div>
 
 <style>
-  .card{position:relative;isolation:isolate;max-width:780px;padding:36px clamp(20px,4vw,42px);color:var(--ink)}
-  .mail{font:800 clamp(27px,5vw,52px)/1.05 var(--display);overflow-wrap:anywhere}
-  .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
-  .lines{margin-top:28px}
-  .lines a{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:13px 6px;border-top:3px dashed rgba(90,46,60,.4);text-decoration:none}
+  /* title and card share one screen, so there is nothing to scroll to */
+  .screen{flex:1;display:flex;flex-direction:column;justify-content:center}
+  @media(min-width:900px){.pad{padding-top:0;padding-bottom:12px}}
+  .card{position:relative;isolation:isolate;max-width:800px;padding:28px clamp(20px,4vw,38px);color:var(--ink)}
+  .mail{font:800 clamp(27px,5vw,50px)/1.05 var(--display);overflow-wrap:anywhere}
+  .row{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+  .lines{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:30px}
+  @media(max-width:700px){.lines{grid-template-columns:minmax(0,1fr)}}
+  .lines a{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding:12px 6px;border-top:3px dashed rgba(90,46,60,.4);text-decoration:none}
   .lines a:hover{background:rgba(233,69,47,.16)}
   .lines b{font-weight:800}
   .lines span{color:var(--sepia);overflow-wrap:anywhere}

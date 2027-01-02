@@ -87,7 +87,7 @@
   .dot.on{background:var(--red)}
   /* enlarged view */
   .lb{position:fixed;inset:0;z-index:100;background:rgba(26,15,51,.95);display:grid;place-items:center;padding:60px 74px 68px;cursor:zoom-out}
-  .big{max-width:100%;max-height:calc(100vh - 128px);object-fit:contain;border:4px solid var(--paper);border-radius:4px;cursor:default}
+  .big{max-width:100%;max-height:calc(100vh / var(--z) - 128px);object-fit:contain;border:4px solid var(--paper);border-radius:4px;cursor:default}
   .bignote{font:700 30px var(--display);color:var(--amber)}
   .x{position:absolute;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--red);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
   .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:17px;color:var(--text)}

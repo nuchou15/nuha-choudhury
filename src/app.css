@@ -1,4 +1,5 @@
 :root{
+  --z:1; /* page scale, set in App.svelte */
   --ink:#1a0f33;--night:#2a1a52;--night2:#3b2770;--text:#fff3d9;--soft:#d9c8ee;
   --paper:#f7dfae;--paper2:#eec687;--sepia:#5a2e3c;
   --amber:#ffc23d;--red:#e9452f;--pink:#ff6fa8;--teal:#17a598;--ac:#63e8ff;--good:#7df0a0;--bad:#ff8f7a;
@@ -16,9 +17,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
 @media(min-width:900px){.wrap{padding-right:160px}}
-@media(min-width:1300px){.wide{max-width:min(1640px,92vw)}}
+@media(min-width:1300px){.wide{max-width:min(1640px,92%)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.page{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column}
+.page{position:relative;z-index:2;zoom:var(--z);min-height:calc(100vh / var(--z));display:flex;flex-direction:column}
 main.wrap{width:100%}
 .pad{padding-top:20px;padding-bottom:90px}
 
@@ -40,6 +41,6 @@ body.on .title{color:#ffe27a}
 .btn.ghost{color:#fff;background:linear-gradient(174deg,#2bb3a6 0 42%,#12857f 44% 76%,#0c6a6f 78%)}
 .btn.ghost{text-shadow:0 1px 2px #07393d}
 
-footer{margin-top:auto;text-align:center;padding:24px 24px 34px;font-size:16px}
+footer{margin-top:auto;text-align:center;padding:12px 24px 16px;font-size:16px}
 footer span{background:var(--ink);padding:5px 16px;border-radius:var(--hand)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

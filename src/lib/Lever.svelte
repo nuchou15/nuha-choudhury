@@ -34,7 +34,7 @@
 </aside>
 
 <style>
-  .lever{position:fixed;right:18px;top:54%;transform:translateY(-50%);z-index:45;width:112px;padding:26px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;isolation:isolate}
+  .lever{zoom:var(--z);position:fixed;right:18px;top:54%;transform:translateY(-50%);z-index:45;width:112px;padding:26px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;isolation:isolate}
   .lever::before{content:'';position:absolute;inset:0;z-index:-1;border:4px solid var(--ink);border-radius:14px;filter:url(#rough);background:var(--brush),linear-gradient(160deg,#2bb3a6,#0c6a6f);background-blend-mode:soft-light;box-shadow:6px 7px 0 var(--ink)}
   .bolt{position:absolute;top:-28px;left:50%;width:54px;margin-left:-27px}
   .lab{font:700 24px/1 var(--display);color:#fff6df;text-shadow:2px 2px 0 var(--ink)}
